@@ -1,4 +1,5 @@
-const API_BASE = "/api";
+const RAW_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+const API_BASE = RAW_URL ? `${RAW_URL}/api` : "/api";
 
 export function getToken() {
   return localStorage.getItem("hidroagro_token");
